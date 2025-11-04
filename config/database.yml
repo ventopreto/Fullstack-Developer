@@ -1,0 +1,22 @@
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: db
+  username: <%= ENV.fetch("POSTGRES_USER") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: fullstack_developer_development
+
+test:
+  <<: *default
+  database: fullstack_developer_test
+
+production:
+  <<: *default
+  database: fullstack_developer_production
+  username: fullstack_developer
+  password: <%= ENV["FULLSTACK_DEVELOPER_DATABASE_PASSWORD"] %>
