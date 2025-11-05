@@ -1,0 +1,28 @@
+<div class="container mt-5" id="dashboard-container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          Total Users
+        </div>
+        <div class="card-body">
+          <h5 class="card-title" id="total-users"><%= @total_users %></h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          Users by Role
+        </div>
+        <div class="card-body" id="users-by-role">
+          <% @users_by_role.each do |role, count| %>
+            <p class="card-text"><strong><%= role.humanize %>:</strong> <%= count %></p>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

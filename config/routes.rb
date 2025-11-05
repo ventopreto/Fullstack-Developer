@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   resource :profile, only: %i[show edit update destroy]
 
   namespace :admin do
+    get 'dashboard', to: 'dashboard#index'
     resources :users do
       patch :toggle_role, on: :member
     end

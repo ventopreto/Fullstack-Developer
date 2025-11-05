@@ -11,7 +11,11 @@ class ApplicationController < ActionController::Base
   end
 
   def after_sign_in_path_for(resource)
-    profile_path
+    if resource.admin?
+      admin_dashboard_path
+    else
+      profile_path
+    end
   end
 
   private

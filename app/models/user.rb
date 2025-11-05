@@ -17,4 +17,20 @@ class User < ApplicationRecord
 
   validates :avatar_image, content_type: ACCEPTED_CONTENT_TYPES,
                            size: { less_than: 5.megabytes }
+
+  after_create :broadcast_user_stats
+  after_update :broadcast_user_stats
+  after_destroy :broadcast_user_stats
+
+  private
+
+  def broadcast_user_stats
+    ActionCable.server.broadcast(
+      'dashboard_channel',
+      {
+        total_users: User.count,
+        users_by_role: User.group(:role).count
+      }
+    )
+  end
 end
