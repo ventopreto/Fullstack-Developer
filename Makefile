@@ -15,7 +15,7 @@ logs: ## View logs for all services
 	@docker compose logs -f
 
 tests: ## Run tests
-	@docker compose run --rm test
+	@docker compose run --rm web rspec
 
 setup: ## Set up the API service
 	@docker compose build
