@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h1>Admin - Users</h1>
+
+  <%= link_to 'New User', new_admin_user_path, class: 'btn btn-primary mb-3' %>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.full_name %></td>
+          <td><%= user.email %></td>
+          <td><%= user.role %></td>
+          <td>
+            <%= link_to 'Edit', edit_admin_user_path(user), class: 'btn btn-sm btn-warning' %>
+            <%= link_to 'Delete', admin_user_path(user), data: { "turbo-method": :delete, turbo_confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+            <%= link_to 'Toggle Role', toggle_role_admin_user_path(user), data: { "turbo-method": :patch }, class: 'btn btn-sm btn-info' %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

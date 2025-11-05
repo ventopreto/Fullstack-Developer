@@ -9,4 +9,10 @@ Rails.application.routes.draw do
   root to: 'home#index'
 
   resource :profile, only: %i[show edit update destroy]
+
+  namespace :admin do
+    resources :users do
+      patch :toggle_role, on: :member
+    end
+  end
 end
