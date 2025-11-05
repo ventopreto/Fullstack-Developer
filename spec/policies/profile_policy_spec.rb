@@ -1,27 +1,79 @@
 require 'rails_helper'
 
 RSpec.describe ProfilePolicy, type: :policy do
-  let(:user) { User.new }
+  subject(:policy) { described_class.new(user, profile) }
 
-  subject { described_class }
+  let(:profile) { build(:user) }
 
-  permissions ".scope" do
-    pending "add some examples to (or delete) #{__FILE__}"
+  describe '#show?' do
+    context 'when the user is the same as the profile' do
+      let(:user) { profile }
+
+      it 'returns true' do
+        expect(policy.show?).to be true
+      end
+    end
+
+    context 'when the user is different from the profile' do
+      let(:user) { build(:user) }
+
+      it 'returns false' do
+        expect(policy.show?).to be false
+      end
+    end
   end
 
-  permissions :show? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  describe '#edit?' do
+    context 'when the user owns the profile' do
+      let(:user) { profile }
+
+      it 'returns true' do
+        expect(policy.edit?).to be true
+      end
+    end
+
+    context 'when the user does not own the profile' do
+      let(:user) { build(:user) }
+
+      it 'returns false' do
+        expect(policy.edit?).to be false
+      end
+    end
   end
 
-  permissions :create? do
-    pending "add some examples to (or delete) #{__FILE__}"
+  describe '#update?' do
+    context 'when the user owns the profile' do
+      let(:user) { profile }
+
+      it 'returns true' do
+        expect(policy.update?).to be true
+      end
+    end
+
+    context 'when the user does not own the profile' do
+      let(:user) { build(:user) }
+
+      it 'returns false' do
+        expect(policy.update?).to be false
+      end
+    end
   end
 
-  permissions :update? do
-    pending "add some examples to (or delete) #{__FILE__}"
-  end
+  describe '#destroy?' do
+    context 'when the user owns the profile' do
+      let(:user) { profile }
 
-  permissions :destroy? do
-    pending "add some examples to (or delete) #{__FILE__}"
+      it 'returns true' do
+        expect(policy.destroy?).to be true
+      end
+    end
+
+    context 'when the user does not own the profile' do
+      let(:user) { build(:user) }
+
+      it 'returns false' do
+        expect(policy.destroy?).to be false
+      end
+    end
   end
 end
