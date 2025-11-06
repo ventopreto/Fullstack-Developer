@@ -10,6 +10,22 @@ services:
       - backend
     env_file:
       .env
+  redis:
+    image: redis:7-alpine
+    networks:
+      - backend
+  sidekiq:
+    build: .
+    command: bundle exec sidekiq
+    volumes:
+      - .:/myapp
+    depends_on:
+      - db
+      - redis
+    env_file:
+      .env
+    networks:
+      - backend
   web:
     build: .
     tty: true
