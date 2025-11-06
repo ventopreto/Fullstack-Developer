@@ -25,6 +25,7 @@ gem 'tzinfo-data', platforms: %i[windows jruby]
 group :development, :test do
   gem 'active_storage_validations'
   gem 'capybara'
+  gem 'dotenv-rails'
   gem 'factory_bot_rails'
   gem 'rspec-rails', '~> 7.0.2'
   gem 'rubocop', '~> 1.81.7', require: false

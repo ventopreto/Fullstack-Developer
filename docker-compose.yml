@@ -23,6 +23,8 @@ services:
     depends_on:
       - db
       - redis
+    environment:
+      DB_HOST: db
     env_file:
       .env
     networks:
@@ -40,6 +42,8 @@ services:
       - "3000:3000"
     depends_on:
       - db
+    environment:
+      DB_HOST: db
     env_file:
       .env
     networks:
