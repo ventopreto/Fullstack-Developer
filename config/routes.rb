@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index'
+    resource :user_import, only: %i[new create]
     resources :users do
       patch :toggle_role, on: :member
     end
