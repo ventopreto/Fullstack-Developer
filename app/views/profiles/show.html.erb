@@ -6,10 +6,19 @@
           <h4>My Profile</h4>
         </div>
         <div class="card-body">
+          <div class="text-center mb-4">
+            <% if @user.avatar_image.attached? %>
+              <%= image_tag @user.avatar_image.variant(resize_to_limit: [150, 150]), class: "rounded-circle" %>
+            <% else %>
+              <div class="profile-avatar">
+                <%= @user.full_name.first.upcase %>
+              </div>
+            <% end %>
+          </div>
           <p><strong>Full Name:</strong> <%= @user.full_name %></p>
           <p><strong>Email:</strong> <%= @user.email %></p>
           <%= link_to 'Edit Profile', edit_profile_path, class: 'btn btn-primary' %>
-          <%= link_to 'Delete Account', profile_path, data: { "turbo-method": :delete, turbo_confirm: 'Are you sure?' }, class: 'btn btn-danger' %>
+          <%= link_to 'Delete Account', profile_path, data: { "turbo-method": :delete, "turbo-confirm": 'Are you sure?' }, class: 'btn btn-danger' %>
         </div>
       </div>
     </div>
