@@ -3,7 +3,6 @@
 class ApplicationController < ActionController::Base
   include Pundit::Authorization
   before_action :configure_permitted_parameters, if: :devise_controller?
-  after_action :keep_flash_message, if: -> { request.get? && response.status == 302 }
 
   protected
 
@@ -18,11 +17,5 @@ class ApplicationController < ActionController::Base
     else
       profile_path
     end
-  end
-
-  private
-
-  def keep_flash_message
-    flash.keep
   end
 end

@@ -26,13 +26,26 @@ RSpec.describe 'Admin::Users', type: :request do
     end
 
     describe 'POST /admin/users' do
-      it 'creates a new user and redirects to the index page' do
-        expect do
-          post admin_users_path,
-               params: { user: { full_name: 'New User', email: 'new@example.com', password: 'password',
-                                 password_confirmation: 'password' } }
-        end.to change(User, :count).by(1)
-        expect(response).to redirect_to(admin_users_path)
+      context 'with valid parameters' do
+        it 'creates a new user and redirects to the index page' do
+          expect do
+            post admin_users_path,
+                 params: { user: { full_name: 'New User', email: 'new@example.com', password: 'password',
+                                   password_confirmation: 'password' } }
+          end.to change(User, :count).by(1)
+          expect(response).to redirect_to(admin_users_path)
+        end
+      end
+
+      context 'with invalid parameters' do
+        it 'does not create a new user and renders the new template' do
+          expect do
+            post admin_users_path,
+                 params: { user: { full_name: '', email: 'invalid', password: 'password',
+                                   password_confirmation: 'password' } }
+          end.not_to change(User, :count)
+          expect(response).to have_http_status(:success)
+        end
       end
     end
 
@@ -44,11 +57,22 @@ RSpec.describe 'Admin::Users', type: :request do
     end
 
     describe 'PATCH /admin/users/:id' do
-      it 'updates the user and redirects to the index page' do
-        patch admin_user_path(user), params: { user: { full_name: 'Updated Name' } }
-        expect(response).to redirect_to(admin_users_path)
-        user.reload
-        expect(user.full_name).to eq('Updated Name')
+      context 'with valid parameters' do
+        it 'updates the user and redirects to the index page' do
+          patch admin_user_path(user), params: { user: { full_name: 'Updated Name' } }
+          expect(response).to redirect_to(admin_users_path)
+          user.reload
+          expect(user.full_name).to eq('Updated Name')
+        end
+      end
+
+      context 'with invalid parameters' do
+        it 'does not update the user and renders the edit template' do
+          patch admin_user_path(user), params: { user: { email: 'invalid' } }
+          expect(response).to have_http_status(:success)
+          user.reload
+          expect(user.email).not_to eq('invalid')
+        end
       end
     end
 

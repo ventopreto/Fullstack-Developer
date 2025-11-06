@@ -17,34 +17,59 @@ RSpec.describe 'Admin::UserImports', type: :request do
   end
 
   describe 'POST /create' do
-    let(:csv_file) do
-      Rack::Test::UploadedFile.new(
-        Tempfile.new(['users', '.csv']).tap do |file|
-          CSV.open(file, 'w') do |csv|
-            csv << %w[full_name email password]
-            csv << ['John Doe', 'john.doe@example.com', 'password']
-          end
-          file.rewind
-        end,
-        'text/csv'
-      )
-    end
+    context 'with a valid CSV file' do
+      let(:csv_file) do
+        Rack::Test::UploadedFile.new(
+          Tempfile.new(['users', '.csv']).tap do |file|
+            CSV.open(file, 'w') do |csv|
+              csv << %w[full_name email password]
+              csv << ['John Doe', 'john.doe@example.com', 'password']
+            end
+            file.rewind
+          end,
+          'text/csv'
+        )
+      end
 
-    it 'creates a new UserImport record' do
-      expect do
+      it 'creates a new UserImport record' do
+        expect do
+          post admin_user_imports_path, params: { user_import: { file: csv_file } }
+        end.to change(UserImport, :count).by(1)
+      end
+
+      it 'enqueues a UserImportJob' do
+        expect do
+          post admin_user_imports_path, params: { user_import: { file: csv_file } }
+        end.to have_enqueued_job(UserImportJob)
+      end
+
+      it 'redirects to admin_users_path' do
         post admin_user_imports_path, params: { user_import: { file: csv_file } }
-      end.to change(UserImport, :count).by(1)
+        expect(response).to redirect_to(admin_users_path)
+      end
     end
 
-    it 'enqueues a UserImportJob' do
-      expect do
-        post admin_user_imports_path, params: { user_import: { file: csv_file } }
-      end.to have_enqueued_job(UserImportJob)
-    end
+    context 'with an invalid file' do
+      let(:invalid_file) do
+        Rack::Test::UploadedFile.new(
+          Tempfile.new(['users', '.txt']).tap do |file|
+            file.write('invalid content')
+            file.rewind
+          end,
+          'text/plain'
+        )
+      end
 
-    it 'redirects to admin_users_path' do
-      post admin_user_imports_path, params: { user_import: { file: csv_file } }
-      expect(response).to redirect_to(admin_users_path)
+      it 'does not create a new UserImport record' do
+        expect do
+          post admin_user_imports_path, params: { user_import: { file: invalid_file } }
+        end.not_to change(UserImport, :count)
+      end
+
+      it 'renders the new template with unprocessable_entity status' do
+        post admin_user_imports_path, params: { user_import: { file: invalid_file } }
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
     end
   end
 end

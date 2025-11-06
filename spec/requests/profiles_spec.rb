@@ -25,11 +25,22 @@ RSpec.describe 'Profiles', type: :request do
     end
 
     describe 'PATCH /profile' do
-      it 'updates the user and redirects to the profile page' do
-        patch profile_path, params: { user: { full_name: 'New Name' } }
-        expect(response).to redirect_to(profile_path)
-        user.reload
-        expect(user.full_name).to eq('New Name')
+      context 'with valid parameters' do
+        it 'updates the user and redirects to the profile page' do
+          patch profile_path, params: { user: { full_name: 'New Name' } }
+          expect(response).to redirect_to(profile_path)
+          user.reload
+          expect(user.full_name).to eq('New Name')
+        end
+      end
+
+      context 'with invalid parameters' do
+        it 'does not update the user and renders the edit template' do
+          patch profile_path, params: { user: { email: '' } }
+          expect(response).to have_http_status(:success)
+          user.reload
+          expect(user.email).not_to eq('')
+        end
       end
     end
 
