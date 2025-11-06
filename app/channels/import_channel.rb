@@ -2,6 +2,7 @@
 
 class ImportChannel < ApplicationCable::Channel
   def subscribed
+    puts "Subscribed to ImportChannel for user #{current_user.id}"
     stream_from "import_channel_#{current_user.id}"
   end
 

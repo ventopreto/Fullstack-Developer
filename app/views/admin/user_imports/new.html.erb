@@ -1,13 +1,8 @@
 <h1>Import Users</h1>
 
-<div class="progress">
-  <div id="import-progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+<div id="user-import-form">
+  <%= form_with(model: @user_import, url: admin_user_imports_path) do |form| %>
+    <%= form.file_field :file %>
+    <%= form.submit "Import" %>
+  <% end %>
 </div>
-
-<%= form_tag admin_user_import_path, multipart: true do %>
-  <%= file_field_tag :file %>
-  <%= submit_tag "Import" %>
-<% end %>
-
-<%= javascript_importmap_tags %>
-<%= javascript_include_tag "channels/import_channel" %>

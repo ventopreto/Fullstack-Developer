@@ -2,15 +2,15 @@ import consumer from "./consumer"
 
 consumer.subscriptions.create("ImportChannel", {
   connected() {
-    // Called when the subscription is ready for use on the server
+    console.log("Connected to ImportChannel");
   },
 
   disconnected() {
-    // Called when the subscription has been terminated by the server
+    console.log("Disconnected from ImportChannel");
   },
 
   received(data) {
-    // Called when there's incoming data on the websocket for this channel
+    console.log("Received data from ImportChannel:", data);
     const progressBar = document.getElementById("import-progress-bar")
     if (progressBar) {
       progressBar.style.width = data.progress + "%"
