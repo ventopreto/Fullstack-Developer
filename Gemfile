@@ -18,6 +18,8 @@ gem 'sprockets-rails'
 gem 'stimulus-rails'
 gem 'turbo-rails', '>= 1.0'
 gem 'tzinfo-data', platforms: %i[windows jruby]
+gem 'sidekiq'
+gem 'roo'
 
 group :development, :test do
   gem 'active_storage_validations'
