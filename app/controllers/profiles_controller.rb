@@ -24,7 +24,7 @@ class ProfilesController < ApplicationController
   def destroy
     authorize @user, policy_class: ProfilePolicy
     @user.destroy
-    redirect_to new_user_session_path, notice: 'Your account has been successfully deleted.'
+    redirect_to root_path, notice: 'Your account has been successfully deleted.'
   end
 
   private

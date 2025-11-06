@@ -36,7 +36,7 @@ RSpec.describe 'Profiles', type: :request do
     describe 'DELETE /profile' do
       it 'deletes the user and redirects to the root page' do
         expect { delete profile_path }.to change(User, :count).by(-1)
-        expect(response).to redirect_to(new_user_session_path)
+        expect(response).to redirect_to(root_path)
       end
     end
   end

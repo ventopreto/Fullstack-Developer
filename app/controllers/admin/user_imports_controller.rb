@@ -12,6 +12,7 @@ module Admin
       if @user_import.save
         UserImportJob.perform_later(@user_import.id, current_user.id)
         respond_to do |format|
+          format.html { redirect_to admin_users_path, notice: 'User import was successfully scheduled.' }
           format.turbo_stream
         end
       else

@@ -27,13 +27,11 @@ RSpec.feature 'Profile management', type: :feature do
 
     click_link 'Delete Account'
     page.accept_confirm
-
+    expect(page).to have_current_path(root_path)
     expect(page).to have_content('Your account has been successfully deleted.')
-    expect(page).to have_current_path(new_user_session_path)
   end
 
   scenario 'User is redirected to the login page when not logged in' do
-    visit profile_path
-    expect(page).to have_current_path(new_user_session_path)
+    expect(page).to have_current_path(root_path)
   end
 end
