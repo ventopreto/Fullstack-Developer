@@ -1,16 +1,20 @@
-class Admin::BaseController < ApplicationController
-  before_action :authenticate_admin!
+# frozen_string_literal: true
 
-  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+module Admin
+  class BaseController < ApplicationController
+    before_action :authenticate_admin!
 
-  private
+    rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
-  def authenticate_admin!
-    authorize :admin, :access?
-  end
+    private
 
-  def user_not_authorized
-    flash[:alert] = "You are not authorized to perform this action."
-    redirect_to(root_path)
+    def authenticate_admin!
+      authorize :admin, :access?
+    end
+
+    def user_not_authorized
+      flash[:alert] = 'You are not authorized to perform this action.'
+      redirect_to(root_path)
+    end
   end
 end

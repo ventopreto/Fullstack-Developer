@@ -1,6 +1,10 @@
-class Admin::DashboardController < Admin::BaseController
-  def index
-    @total_users = User.count
-    @users_by_role = User.group(:role).count
+# frozen_string_literal: true
+
+module Admin
+  class DashboardController < Admin::BaseController
+    def index
+      @total_users = User.count
+      @users_by_role = User.group(:role).count
+    end
   end
 end

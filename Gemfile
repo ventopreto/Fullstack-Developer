@@ -14,12 +14,12 @@ gem 'puma', '>= 5.0'
 gem 'pundit'
 gem 'rails', '~> 7.1.5', '>= 7.1.5.2'
 gem 'responders', '>= 3.1.0'
+gem 'roo'
+gem 'sidekiq'
 gem 'sprockets-rails'
 gem 'stimulus-rails'
 gem 'turbo-rails', '>= 1.0'
 gem 'tzinfo-data', platforms: %i[windows jruby]
-gem 'sidekiq'
-gem 'roo'
 
 group :development, :test do
   gem 'active_storage_validations'
