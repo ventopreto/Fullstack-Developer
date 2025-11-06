@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'sidekiq/web'
+
 Rails.application.routes.draw do
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -14,9 +16,11 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'dashboard', to: 'dashboard#index'
-    resource :user_import, only: %i[new create]
+    resources :user_imports, only: %i[new create]
     resources :users do
       patch :toggle_role, on: :member
     end
   end
+
+  mount Sidekiq::Web => '/sidekiq'
 end
